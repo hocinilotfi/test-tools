@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+
+    <title></title>
+    <link rel="stylesheet" href="dist/reveal.css" />
+    <link rel="stylesheet" href="dist/theme/black.css" id="theme" />
+    <link rel="stylesheet" href="plugin/highlight/zenburn.css" />
+	<link rel="stylesheet" href="css/layout.css" />
+	<link rel="stylesheet" href="plugin/customcontrols/style.css">
+	<link rel="stylesheet" href="plugin/chalkboard/style.css">
+
+	<link rel="stylesheet" href="plugin/reveal-pointer/pointer.css" />
+
+
+    <script defer src="dist/fontawesome/all.min.js"></script>
+
+	<script type="text/javascript">
+		var forgetPop = true;
+		function onPopState(event) {
+			if(forgetPop){
+				forgetPop = false;
+			} else {
+				parent.postMessage(event.target.location.href, "app://obsidian.md");
+			}
+        }
+		window.onpopstate = onPopState;
+		window.onmessage = event => {
+			if(event.data == "reload"){
+				window.document.location.reload();
+			}
+			forgetPop = true;
+		}
+
+		function fitElements(){
+			const itemsToFit = document.getElementsByClassName('fitText');
+			for (const item in itemsToFit) {
+				if (Object.hasOwnProperty.call(itemsToFit, item)) {
+					var element = itemsToFit[item];
+					fitElement(element,1, 1000);
+					element.classList.remove('fitText');
+				}
+			}
+		}
+
+		function fitElement(element, start, end){
+
+			let size = (end + start) / 2;
+			element.style.fontSize = `${size}px`;
+
+			if(Math.abs(start - end) < 1){
+				while(element.scrollHeight > element.offsetHeight){
+					size--;
+					element.style.fontSize = `${size}px`;
+				}
+				return;
+			}
+
+			if(element.scrollHeight > element.offsetHeight){
+				fitElement(element, start, size);
+			} else {
+				fitElement(element, size, end);
+			}		
+		}
+
+
+		document.onreadystatechange = () => {
+			fitElements();
+			if (document.readyState === 'complete') {
+				if (window.location.href.indexOf("?export") != -1){
+					parent.postMessage(event.target.location.href, "app://obsidian.md");
+				}
+				if (window.location.href.indexOf("print-pdf") != -1){
+					let stateCheck = setInterval(() => {
+						clearInterval(stateCheck);
+						window.print();
+					}, 250);
+				}
+			}
+	};
+
+
+        </script>
+  </head>
+  <body>
+    <div class="reveal">
+      <div class="slides"><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Selenium vs Cypress vs Playwright
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Feature comparaison
+
+| **Feature**            | **Selenium**                                  | **Cypress**                                  | **Playwright**                                              |
+| ---------------------- | --------------------------------------------- | -------------------------------------------- | ----------------------------------------------------------- |
+| **Release Date**       | 2004                                          | 2017                                         | 2020                                                        |
+| **Open Source**        | Yes                                           | Yes                                          | Yes                                                         |
+| **Community Size**     | Largest                                       | Large                                        | Large, Fast-growing                                         |
+| **Language Support**   | **Java**, **Python**, C#, JS, Ruby, PHP, Perl | **JavaScript**/TypeScript                    | **TS**/JS, Python, C#, Java                                 |
+| **Browser Support**    | Chrome, Firefox, Edge, Safari                 | Chrome, Edge, Firefox, WebKit (experimental) | Chrome, Firefox, WebKit/Safari                              |
+| **Architecture**       | WebDriver (external driver)                   | Runs inside browser                          | Built with modern browser APIs (_Chrome DevTools_  Protoco) |
+| **Test Framework**     | Third party framework (Junit5 ...)            | Native (Chai assertion)                      | Native assertions                                           |
+| **Reporting Features** | Needs external tools and plugins              | Built-in Test Runner                         | Built-in  +  Trace Viewer                                   |
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+| **Feature**               | **Selenium**                                        | **Cypress**                        | **Playwright**                                                      |
+| ------------------------- | --------------------------------------------------- | ---------------------------------- | ------------------------------------------------------------------- |
+| **Parallel Execution**    | Yes (Configuration, Selenium Grid/CI)               | Yes (paid cloud ' Cypress Cloud' ) | Yes (native, choose workers)                                        |
+| **Cross Browser Testing** | Selenium Grid (Remote)                              | Not Supported                      | Native                                                              |
+| **Speed**                 | Depend on setup (can be faster then Cypress)        | Very fast                          | Very fast                                                           |
+| **Record/Playback**       | Selenium IDE                                        | Cypress Studio                     | Codegen                                                             |
+| **Waiting strategies**    | Require Manual delays via Explicit/implicit waits   | Auto-retry, auto-wait              | Auto-retry, Auto-wait, retry                                        |
+| **CI/CD Integration**     | Yes                                                 | Yes                                | Yes                                                                 |
+| **Visual Regression**     | Reports, screenshots via Plugins and Configurations | Reports, screenshots               | Native (built-in tracing with time traveling), Reports, screenshots |
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+| **Feature**                         | **Selenium**                                                                        | **Cypress**                                          | **Playwright**                                  |
+| ----------------------------------- | ----------------------------------------------------------------------------------- | ---------------------------------------------------- | ----------------------------------------------- |
+| **API Testing**                     | No (Need third-party libs)                                                          | Yes                                                  | Yes                                             |
+| **Mobile Testing**                  | Appium (real devices, native/hybrid/web), and limited browser emulation via drivers | Responsive viewport only (no real device automation) | Emulates mobile browsers (no real devices/apps) |
+| **Flakiness Handling and Debuging** | Reports + Live test running                                                         | Reports + Live test running                          | Reports + Live test running + Trace Viewer      |
+| **UI Test Design Mode**             | No                                                                                  | Yes                                                  | Yes                                             |
+| **IA Support**                      | MCP                                                                                 | MCP, cy.prompt (Paid, Need cloud subscription)       | MCP, Test Agents (planner, generator, healer)   |
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Architectures
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="Pasted image 20251211165035.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="Pasted image 20251211165126.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+<img src="Pasted image 20251211165142.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# npm trends (over past 5 years)
+<img src="Pasted image 20251211170255.png" alt="" style="object-fit: scale-down">
+
+<img src="Pasted image 20251211170240.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Cypress UI
+<img src="Pasted image 20251211172125.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Playwright UI
+<img src="Pasted image 20251211172002.png" alt="" style="object-fit: scale-down">
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Code snippets
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Selenium Java + Junit5
+
+```java
+import org.junit.jupiter.api.*;
+import org.openqa.selenium.*;
+import org.openqa.selenium.chrome.ChromeDriver;
+
+@TestInstance(TestInstance.Lifecycle.PER_CLASS)
+public class LoginTest {
+
+    private WebDriver driver;
+
+    @BeforeAll
+    void beforeAll() {
+        System.out.println("Global setup");
+    }
+
+    @BeforeEach
+    void beforeEach() {
+        driver = new ChromeDriver();
+        driver.manage().window().maximize();
+        driver.get("https://www.saucedemo.com/");
+    }
+
+    @AfterEach
+    void afterEach() {
+        driver.quit();
+    }
+
+    @AfterAll
+    void afterAll() {
+        System.out.println("Global teardown");
+    }
+
+    @Test
+    void validLogin() {
+        driver.findElement(By.id("user-name")).sendKeys("standard_user");
+        driver.findElement(By.id("password")).sendKeys("secret_sauce");
+        driver.findElement(By.id("login-button")).click();
+
+        Assertions.assertTrue(driver.getCurrentUrl().contains("inventory.html"));
+    }
+
+    @Test
+    void invalidLogin() {
+        // TODO: Add invalid login steps
+    }
+}
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Cypress JS
+```js
+describe('SauceDemo Login', () => {
+
+  before(() => {
+    cy.log('Global setup');
+  });
+
+  beforeEach(() => {
+    cy.visit('https://www.saucedemo.com/');
+  });
+
+  afterEach(() => {
+    cy.log('Test cleanup');
+  });
+
+  after(() => {
+    cy.log('Global teardown');
+  });
+
+  it('valid login', () => {
+    cy.get('#user-name').type('standard_user');
+    cy.get('#password').type('secret_sauce');
+    cy.get('#login-button').click();
+
+    cy.url().should('include', 'inventory.html');
+  });
+
+  it('invalid login', () => {
+    // TODO: Add invalid login test
+  });
+});
+
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Plyawright TS
+
+```ts
+import { test, expect } from '@playwright/test';
+
+test.describe('SauceDemo Login', () => {
+
+  test.beforeAll(async () => {
+    console.log('Global setup');
+  });
+
+  test.beforeEach(async ({ page }) => {
+    await page.goto('https://www.saucedemo.com/');
+  });
+
+  test.afterEach(async () => {
+    console.log('Test cleanup');
+  });
+
+  test.afterAll(async () => {
+    console.log('Global teardown');
+  });
+
+  test('valid login', async ({ page }) => {
+    await page.fill('#user-name', 'standard_user');
+    await page.fill('#password', 'secret_sauce');
+    await page.click('#login-button');
+
+    await expect(page).toHaveURL(/.*inventory.html/);
+  });
+
+  test('invalid login', async ({ page }) => {
+    // TODO: Add invalid login steps
+  });
+});
+```
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Interaction with Web Elements
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Selenium 
+
+| **Locator**                      | **Description**                              |
+| ---------------------------- | ---------------------------------------- |
+| `By.id("id")`                | Find element by HTML id attribute        |
+| `By.className("class")`      | Find element by CSS class name           |
+| `By.tagName("tag")`          | Find element by HTML tag name            |
+| `By.name("name")`            | Find element by name attribute           |
+| `By.linkText("text")`        | Find anchor element by exact link text   |
+| `By.partialLinkText("text")` | Find anchor element by partial link text |
+| `By.cssSelector("css selector")`      | Find element using CSS selector          |
+| `By.xpath("xpath")`          | Find element using XPath expression      |
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Cypress 
+
+| **Command**                           | **Description**                               |
+| ------------------------------------- | --------------------------------------------- |
+| `cy.get("css selector")`              | Get DOM element(s) by selector (CSS or alias) |
+| `cy.contains("text")`                 | Get DOM element containing specific text      |
+| `cy.get("@alias")`                    | Get element using alias previously created    |
+| `cy.find("selector")`                 | Find descendant elements within a parent      |
+| `cy.parent()`                         | Get parent DOM element                        |
+| `cy.children()`                       | Get children DOM elements                     |
+| `cy.siblings()`                       | Get sibling DOM elements                      |
+| `cy.closest("selector")`              | Get closest matching ancestor                 |
+| `cy.get("button").first()`            | Get first matching element                    |
+| `cy.get("li").eq(2)`                  | Get element at specific index                 |
+| `cy.get("button").filter(":visible")` | Filter elements based on criteria             |
+| `cy.get("input").not("[disabled]")`   | Get elements not matching selector            |
+| `cy.get("div").within(() => { ... })` | Scope commands within specific element        |
+|                                       |                                               |
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Playwright 
+
+| Locator Method                  | Description                       |
+| ------------------------------- | --------------------------------- |
+| `page.locator("css selector")`  | Primary method to create locators |
+| `page.getByRole("role")`        | Locate by ARIA role (recommended) |
+| `page.getByText("text")`        | Locate by text content            |
+| `page.getByLabel("label")`      | Locate by associated label        |
+| `page.getByPlaceholder("text")` | Locate by input placeholder       |
+| `page.getByAltText("text")`     | Locate by alt text (images)       |
+| `page.getByTitle("title")`      | Locate by title attribute         |
+| `page.getByTestId("id")`        | Locate by data-testid attribute   |
+| `locator.first()`               | Get first matching element        |
+| `locator.nth(index)`            | Get element at specific index     |
+| `locator.filter()`              | Filter locator results            |
+| `locator.locator("selector")`   | Chain locators                    |
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+# Most Common Assertions
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Visibility & Text Assertions
+| Selenium/JUnit 5                          | Cypress                     | Playwright         |
+| ----------------------------------------- | --------------------------- | ------------------ |
+| `assertTrue(element.isDisplayed())`       | `.should('be.visible')`     | `.toBeVisible()`   |
+| `assertFalse(element.isDisplayed())`      | `.should('not.be.visible')` | `.toBeHidden()`    |
+| `assertEquals("text", element.getText())` | `.should('have.text')`      | `.toHaveText()`    |
+| `assertTrue(text.contains("text"))`       | `.should('contain')`        | `.toContainText()` |
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## State & Attribute Assertions
+| Selenium/JUnit 5                      | Cypress                  | Playwright           |
+| ------------------------------------- | ------------------------ | -------------------- |
+| `assertTrue(element.isEnabled())`     | `.should('be.enabled')`  | `.toBeEnabled()`     |
+| `assertFalse(element.isEnabled())`    | `.should('be.disabled')` | `.toBeDisabled()`    |
+| `assertTrue(element.isSelected())`    | `.should('be.checked')`  | `.toBeChecked()`     |
+| `assertTrue(class.contains("cn"))`    | `.should('have.class')`  | `.toHaveClass()`     |
+| `assertEquals("val", getAttribute())` | `.should('have.attr')`   | `.toHaveAttribute()` |
+</div></script></section><section  data-markdown><script type="text/template"><!-- .slide: class="drop" -->
+<div class="" style="position: absolute; left: 0px; top: 0px; height: 1200px; width: 1920px; min-height: 1200px; display: flex; flex-direction: column; align-items: center; justify-content: center" absolute="true">
+
+## Page & Collection Assertions
+| Selenium/JUnit 5                    | Cypress                    | Playwright        |
+| ----------------------------------- | -------------------------- | ----------------- |
+| `assertEquals(5, elements.size())`  | `.should('have.length',5)` | `.toHaveCount(5)` |
+| `assertTrue(url.contains("/path"))` | `.url().should('include')` | `.toHaveURL()`    |
+| `assertEquals("Title", getTitle())` | `.title().should('eq')`    | `.toHaveTitle()`  |
+| `assertTrue(text.isEmpty())`        | `.should('be.empty')`      | `.toBeEmpty()`    |
+</div></script></section></div>
+    </div>
+
+    <script src="dist/reveal.js"></script>
+
+    <script src="plugin/markdown/markdown.js"></script>
+    <script src="plugin/highlight/highlight.js"></script>
+    <script src="plugin/zoom/zoom.js"></script>
+    <script src="plugin/notes/notes.js"></script>
+    <script src="plugin/math/math.js"></script>
+	<script src="plugin/mermaid/mermaid.js"></script>
+	<script src="plugin/chart/chart.min.js"></script>
+	<script src="plugin/chart/plugin.js"></script>
+	<script src="plugin/menu/menu.js"></script>
+	<script src="plugin/customcontrols/plugin.js"></script>
+	<script src="plugin/chalkboard/plugin.js"></script>
+	<script src="plugin/reveal-pointer/pointer.js"></script>
+	<script src="plugin/elapsed-time-bar/elapsed-time-bar.js"></script>
+
+    <script>
+      function extend() {
+        var target = {};
+        for (var i = 0; i < arguments.length; i++) {
+          var source = arguments[i];
+          for (var key in source) {
+            if (source.hasOwnProperty(key)) {
+              target[key] = source[key];
+            }
+          }
+        }
+        return target;
+      }
+
+	  function isLight(color) {
+		let hex = color.replace('#', '');
+
+		// convert #fff => #ffffff
+		if(hex.length == 3){
+			hex = `${hex[0]}${hex[0]}${hex[1]}${hex[1]}${hex[2]}${hex[2]}`;
+		}
+
+		const c_r = parseInt(hex.substr(0, 2), 16);
+		const c_g = parseInt(hex.substr(2, 2), 16);
+		const c_b = parseInt(hex.substr(4, 2), 16);
+		const brightness = ((c_r * 299) + (c_g * 587) + (c_b * 114)) / 1000;
+		return brightness > 155;
+	}
+
+	var bgColor = getComputedStyle(document.documentElement).getPropertyValue('--r-background-color').trim();
+	var isLight = isLight(bgColor);
+
+	if(isLight){
+		document.body.classList.add('has-light-background');
+	} else {
+		document.body.classList.add('has-dark-background');
+	}
+
+      // default options to init reveal.js
+      var defaultOptions = {
+        controls: true,
+        progress: true,
+        history: true,
+        center: true,
+        transition: 'default', // none/fade/slide/convex/concave/zoom
+        plugins: [
+          RevealMarkdown,
+          RevealHighlight,
+          RevealZoom,
+          RevealNotes,
+          RevealMath.MathJax3,
+		  RevealMermaid,
+		  RevealChart,
+		  RevealCustomControls,
+		  RevealMenu,
+	      RevealPointer,
+		  RevealChalkboard, 
+		  ElapsedTimeBar
+        ],
+
+
+    	allottedTime: 120 * 1000,
+
+		mathjax3: {
+			mathjax: 'plugin/math/mathjax/tex-mml-chtml.js',
+		},
+		markdown: {
+		  gfm: true,
+		  mangle: true,
+		  pedantic: false,
+		  smartLists: false,
+		  smartypants: false,
+		},
+
+		mermaid: {
+			theme: isLight ? 'default' : 'dark',
+		},
+
+		customcontrols: {
+			controls: [
+				{id: 'toggle-overview',
+				title: 'Toggle overview (O)',
+				icon: '<i class="fa fa-th"></i>',
+				action: 'Reveal.toggleOverview();'
+				},
+				{ icon: '<i class="fa fa-pen-square"></i>',
+				title: 'Toggle chalkboard (B)',
+				action: 'RevealChalkboard.toggleChalkboard();'
+				},
+				{ icon: '<i class="fa fa-pen"></i>',
+				title: 'Toggle notes canvas (C)',
+				action: 'RevealChalkboard.toggleNotesCanvas();'
+				},
+			]
+		},
+		menu: {
+			loadIcons: false
+		}
+      };
+
+      // options from URL query string
+      var queryOptions = Reveal().getQueryHash() || {};
+
+      var options = extend(defaultOptions, {"width":"1920","height":"1200","margin":"0.03","controls":true,"progress":true,"slideNumber":true,"transition":"slide","transitionSpeed":"default"}, queryOptions);
+    </script>
+
+    <script>
+      Reveal.initialize(options);
+    </script>
+  </body>
+
+  <!-- created with Advanced Slides -->
+</html>
